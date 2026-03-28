@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>CTRL + LIFE</title>
+  <link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=Orbitron:wght@400;700;900&display=swap" rel="stylesheet">
+ <link rel="stylesheet" href="ctrl-life.css">
+</head>
+<body>
+
+  <div id="progress-bar"></div>
+  <div id="toast"></div>
+  <canvas id="galaxy-canvas"></canvas>
+
+  <!-- NAV -->
+  <nav>
+    <div class="nav-logo">CTRL+LIFE</div>
+    <div class="nav-links">
+      <a href="#hero">INIT</a>
+      <a href="#chaos">CHAOS</a>
+      <a href="#debug">DEBUG</a>
+      <a href="#growth">GROWTH</a>
+      <a href="#success">SUCCESS</a>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero" id="hero">
+    <div class="hero-bg-grid"></div>
+    <div class="hero-glow"></div>
+
+    <div class="terminal">
+      <div class="terminal-header">
+        <div class="dot r"></div>
+        <div class="dot y"></div>
+        <div class="dot g"></div>
+        <span class="terminal-title">life.exe — bash — 80×24</span>
+      </div>
+      <pre id="terminal-text"></pre>
+      <span class="cursor"></span>
+    </div>
+    <p class="scroll-text">↓ SCROLL TO DEBUG ↓</p>
+  </section>
+
+  <!-- CHAOS -->
+  <section class="chaos" id="chaos">
+    <p class="section-eyebrow">PHASE 01</p>
+    <h2 class="chaos-title glitch" data-text="System Overload ⚠️">System Overload ⚠️</h2>
+
+    <div class="error-container">
+      <div class="error-card" id="ec1">
+        <div class="error-code">ERR_0x001</div>
+        <p>Focus not found ❌<br><small style="opacity:0.5">expected: boolean, got: null</small></p>
+        <button onclick="fixError(this)">$ fix --force</button>
+      </div>
+      <div class="error-card" id="ec2">
+        <div class="error-code">ERR_0x002</div>
+        <p>Too many distractions 📱<br><small style="opacity:0.5">process.memory: OVERFLOW</small></p>
+        <button onclick="fixError(this)">$ fix --force</button>
+      </div>
+      <div class="error-card" id="ec3">
+        <div class="error-code">ERR_0x003</div>
+        <p>Sleep cycle corrupted 😴<br><small style="opacity:0.5">cron: schedule undefined</small></p>
+        <button onclick="fixError(this)">$ fix --force</button>
+      </div>
+      <div class="error-card" id="ec4">
+        <div class="error-code">ERR_0x004</div>
+        <p>Motivation.js crashed 💥<br><small style="opacity:0.5">stack trace: line 0 of 0</small></p>
+        <button onclick="fixError(this)">$ fix --force</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- DEBUG -->
+  <section class="debug" id="debug">
+    <p class="section-eyebrow">PHASE 02</p>
+    <h2 class="debug-title">Debugging in Progress...</h2>
+
+    <div class="debug-box" id="debug-box">
+      <div class="code-line" id="cl0">
+        <span class="ln">1</span>
+        <span class="code-var">focus</span>
+        <span class="code-op">=</span>
+        <span class="code-val-null" id="cv0">null</span><span class="code-op">;</span>
+      </div>
+      <div class="code-line" id="cl1">
+        <span class="ln">2</span>
+        <span class="code-var">discipline</span>
+        <span class="code-op">=</span>
+        <span class="code-val-null" id="cv1">0</span><span class="code-op">;</span>
+      </div>
+      <div class="code-line" id="cl2">
+        <span class="ln">3</span>
+        <span class="code-var">consistency</span>
+        <span class="code-op">=</span>
+        <span class="code-val-null" id="cv2">false</span><span class="code-op">;</span>
+      </div>
+      <div class="code-line" id="cl3">
+        <span class="ln">4</span>
+        <span class="code-var">purpose</span>
+        <span class="code-op">=</span>
+        <span class="code-val-null" id="cv3">undefined</span><span class="code-op">;</span>
+      </div>
+      <div class="debug-progress">
+        <div class="debug-progress-fill" id="dpf"></div>
+      </div>
+    </div>
+    <p class="scroll-hint">↓ SCROLL TO FIX ↓</p>
+  </section>
+
+  <!-- GROWTH -->
+  <section class="growth" id="growth">
+    <p class="section-eyebrow">PHASE 03</p>
+    <h2 class="growth-title">Level Up 🚀</h2>
+
+    <div class="skills">
+      <div class="skill" data-width="92">
+        <div class="skill-header">
+          <span class="skill-name">HTML</span>
+          <span class="skill-pct">92%</span>
+        </div>
+        <div class="bar"><div class="fill"></div></div>
+      </div>
+      <div class="skill" data-width="87">
+        <div class="skill-header">
+          <span class="skill-name">CSS</span>
+          <span class="skill-pct">87%</span>
+        </div>
+        <div class="bar"><div class="fill"></div></div>
+      </div>
+      <div class="skill" data-width="81">
+        <div class="skill-header">
+          <span class="skill-name">JavaScript</span>
+          <span class="skill-pct">81%</span>
+        </div>
+        <div class="bar"><div class="fill"></div></div>
+      </div>
+      <div class="skill" data-width="76">
+        <div class="skill-header">
+          <span class="skill-name">DSA</span>
+          <span class="skill-pct">76%</span>
+        </div>
+        <div class="bar"><div class="fill"></div></div>
+      </div>
+      <div class="skill" data-width="65">
+        <div class="skill-header">
+          <span class="skill-name">Problem Solving</span>
+          <span class="skill-pct">65%</span>
+        </div>
+        <div class="bar"><div class="fill"></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SUCCESS -->
+  <section class="success" id="success">
+    <p class="section-eyebrow">PHASE 04</p>
+    <h2 class="success-title">System Stable ✅</h2>
+
+    <div class="counter-row">
+      <div class="counter-item">
+        <span class="counter-num" data-target="100" id="cnt0">0</span>
+        <span class="counter-label">Focus %</span>
+      </div>
+      <div class="counter-item">
+        <span class="counter-num" data-target="95" id="cnt1">0</span>
+        <span class="counter-label">Discipline</span>
+      </div>
+      <div class="counter-item">
+        <span class="counter-num" data-target="98" id="cnt2">0</span>
+        <span class="counter-label">Consistency</span>
+      </div>
+    </div>
+
+    <div class="success-grid">
+      <div class="success-card" id="sc0">
+        <div class="label">Status</div>
+        <div class="value">✅</div>
+      </div>
+      <div class="success-card" id="sc1">
+        <div class="label">Role</div>
+        <div class="value" style="font-size:1rem">SWE </div>
+      </div>
+      <div class="success-card wide" id="sc2">
+        <div class="label">Life</div>
+        <div class="value" style="font-size:1.2rem">OPTIMIZED 🚀</div>
+      </div>
+    </div>
+
+    <div class="status-badge">◉ ALL SYSTEMS NOMINAL</div>
+  </section>
+
+  <!-- CONCLUSION -->
+  <section class="conclusion" id="conclusion">
+    <canvas id="matrix-canvas"></canvas>
+    <p class="section-eyebrow">EOF</p>
+    <h2 class="conclusion-title glitch" data-text="Final Thought">Final Thought</h2>
+
+    <p class="message">
+     I am not broken.<br>
+     I just need to debug myself.<br>
+      <span style="opacity:0.5">// TODO: keep going.</span>
+    </p>
+
+    <div class="cta-group">
+      <button class="restart-btn" onclick="location.reload()">⟳ REWRITE AGAIN</button>
+      <button class="secondary-btn" onclick="shareLife()">↗ SHARE THIS</button>
+    </div>
+  </section>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+  <script src="ctrl-life.js"></script>
+</body>
+</html>
